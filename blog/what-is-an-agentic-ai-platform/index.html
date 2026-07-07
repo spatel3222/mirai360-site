@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is an agentic AI platform? A business operator&#x27;s guide — Mirai360 AI</title>
+<meta name="description" content="A plain-language guide for business owners on what an agentic AI platform does, why it differs from a chatbot, and how to evaluate one.">
+<link rel="canonical" href="https://mirai360ai.in/blog/what-is-an-agentic-ai-platform/">
+<meta property="og:title" content="What is an agentic AI platform? A business operator&#x27;s guide">
+<meta property="og:description" content="A plain-language guide for business owners on what an agentic AI platform does, why it differs from a chatbot, and how to evaluate one.">
+<meta property="og:url" content="https://mirai360ai.in/blog/what-is-an-agentic-ai-platform/">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What is an agentic AI platform? A business operator's guide", "description": "A plain-language guide for business owners on what an agentic AI platform does, why it differs from a chatbot, and how to evaluate one.", "author": {"@type": "Organization", "name": "Mirai360 AI"}, "publisher": {"@type": "Organization", "name": "Mirai360 AI"}, "mainEntityOfPage": "https://mirai360ai.in/blog/what-is-an-agentic-ai-platform/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is an agentic AI platform the same thing as ChatGPT for business?", "acceptedAnswer": {"@type": "Answer", "text": "No. A tool like ChatGPT is a single conversational interface to an LLM. An agentic AI platform sits underneath multiple AI agents across a business, providing the gateway, evaluation, guardrail, cost, and monitoring layers that let those agents run in production safely."}}, {"@type": "Question", "name": "Do I need in-house engineers to run an agentic AI platform?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the adoption path. Self-hosted deployment typically requires some in-house technical capacity. A managed or custom-built path, such as those offered by Mirai360, is designed for a business without a dedicated engineering team."}}, {"@type": "Question", "name": "How is cost controlled if an AI agent runs many times a day?", "acceptedAnswer": {"@type": "Answer", "text": "A platform-level cost control layer tracks usage per agent or per task and can set spending caps or alerts, so cost is visible and bounded rather than discovered only on a monthly bill."}}, {"@type": "Question", "name": "What happens when an AI agent gets something wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Guardrails are designed to catch policy violations or clearly unsafe output before it reaches a customer or system. Evaluation tooling is designed to measure how often and in what way an agent fails, so a business can decide whether to adjust the agent, add a human review step, or restrict its scope."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #F2F5FA; --surface-0: #E9EEF6; --surface-1: #FFFFFF;
+  --border-0: #E1E8F2; --border-1: #D4DDEB;
+  --fg-bright: #0E1726; --fg-1: #24304A; --fg-2: #3A4557; --fg-muted: #5F6C85; --fg-faint: #8A96AF;
+  --navy: #0B1220;
+  --cobalt: #3A7FD9; --cobalt-dim: #2562B2; --cobalt-bright: #2461B8;
+  --cobalt-bg: #3A7FD912; --cobalt-border: #3A7FD936;
+  --font-display: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+  --font-sans: 'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --radius-sm: 8px; --radius-md: 12px; --radius-pill: 9999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--void); color: var(--fg-2); font-family: var(--font-sans); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; backdrop-filter: blur(14px); background: rgba(11,18,32,0.96); }
+.nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; }
+.nav-logo { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
+.wordmark { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: .08em; color: #fff; line-height: 1; }
+.wordmark .accent { color: var(--cobalt); }
+.wordmark-tag { font-family: var(--font-sans); font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #8A94B2; }
+.nav-links { display: flex; gap: 6px; align-items: center; }
+.nav-links a { color: #C9D2E4; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 7px 13px; border-radius: var(--radius-sm); transition: color .18s, background .18s; }
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.nav-links a.nav-cta { background: var(--cobalt); color: #fff; font-weight: 600; margin-left: 8px; }
+.nav-links a.nav-cta:hover { background: var(--cobalt-dim); }
+@media (max-width: 760px) { .nav-links a:not(.nav-cta) { display: none; } }
+main { max-width: 760px; margin: 0 auto; padding: 140px 28px 90px; }
+.crumb { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 22px; }
+.crumb a { color: var(--cobalt-bright); text-decoration: none; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -.01em; color: var(--fg-bright); margin-bottom: 18px; }
+.meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--border-0); }
+.lede { font-size: 1.12rem; font-weight: 300; color: var(--fg-1); margin-bottom: 34px; }
+article h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; color: var(--fg-bright); margin: 42px 0 14px; letter-spacing: -.005em; }
+article p { margin-bottom: 18px; }
+article ul, article ol { margin: 0 0 18px 22px; }
+article li { margin-bottom: 8px; }
+article strong { color: var(--fg-1); font-weight: 600; }
+article a { color: var(--cobalt-bright); }
+.faq { margin-top: 48px; border: 1px solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); padding: 26px 28px; }
+.faq h2 { margin: 0 0 18px; font-size: 1.2rem; }
+.faq dt { font-weight: 600; color: var(--fg-bright); margin-top: 18px; }
+.faq dt:first-of-type { margin-top: 0; }
+.faq dd { margin: 6px 0 0 0; font-size: .95rem; color: var(--fg-muted); }
+.cta-box { margin-top: 48px; text-align: center; border: 1px solid var(--cobalt-border); background: var(--cobalt-bg); border-radius: var(--radius-md); padding: 34px 28px; }
+.cta-box h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--fg-bright); margin-bottom: 8px; }
+.cta-box p { font-size: .95rem; color: var(--fg-muted); margin-bottom: 20px; }
+.btn { display: inline-flex; font-size: 15px; font-weight: 600; padding: 12px 24px; border-radius: var(--radius-sm); text-decoration: none; background: var(--cobalt); color: #fff; }
+.btn:hover { background: var(--cobalt-dim); }
+footer { border-top: 1px solid var(--border-0); background: var(--surface-0); padding: 40px 28px; }
+.footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.footer-meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-faint); text-align: right; }
+.footer-meta a { color: inherit; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="/" aria-label="Mirai360 AI">
+      <span class="wordmark">MIRAI<span class="accent">360</span></span>
+      <span class="wordmark-tag">Future Intelligence Systems</span>
+    </a>
+    <div class="nav-links">
+      <a href="/#who">Who we are</a>
+      <a href="/#platform">What we do</a>
+      <a href="/#stories">Success stories</a>
+      <a href="/blog/">Blog</a>
+      <a class="nav-cta" href="https://calendly.com/shivang-mirai360/30min" target="_blank" rel="noopener">Talk to us</a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="/blog/">Blog</a> · Platform</div>
+  <h1>What is an agentic AI platform? A business operator&#x27;s guide</h1>
+  <div class="meta">Mirai360 AI · 4 min read</div>
+  <p class="lede">An agentic AI platform is software that lets a business run AI agents safely in production: it connects the agent to company systems, checks the agent's answers before they reach a customer or employee, tracks what the agent costs to run, and gives non-technical staff a way to see what the agent is doing. A chatbot answers a question. An agentic AI platform lets that same intelligence take multi-step action inside a business, with controls around it. For a business operator, the distinction matters because it determines whether AI can be trusted with real work or only with a demo.</p>
+  <article>
+  <h2>Agent versus chatbot: the practical difference</h2>
+  <p>A chatbot in a workflow answers one message and hands off. An AI agent, by contrast, breaks a request into steps, decides what to do at each step, and calls tools or systems to complete a task without a human writing every instruction. For example, a chatbot might tell a customer their order status. An AI agent might check the order system, notice the shipment is delayed, draft an apology, apply a discount within a set limit, and log the interaction for a manager to review later.</p>
+  <p>That extra autonomy is useful, but it raises the stakes. A chatbot that gives a wrong answer causes a minor annoyance. An AI agent that takes a wrong action inside a business system, such as issuing a refund or sending an email, causes a real cost. This is the core reason agentic AI needs a platform underneath it rather than a single model call.</p>
+  <h2>What a platform actually provides</h2>
+  <p>An agentic AI platform typically bundles several pieces of infrastructure that a business would otherwise need to build or buy separately:</p>
+  <ul>
+    <li><strong>A gateway</strong> that connects to one or more Large Language Models (LLMs) and routes requests between them, so a business is not locked into a single AI provider.</li>
+    <li><strong>Evaluation ("evals") tooling</strong> that tests agent responses against known-good examples before and after deployment, so quality is measured rather than assumed.</li>
+    <li><strong>Guardrails</strong> that check agent output for policy violations, factual errors, or unsafe actions before that output reaches a person or system.</li>
+    <li><strong>Cost controls</strong> that track spend per agent, per department, or per customer, and can cap or alert on runaway usage.</li>
+    <li><strong>A user interface (UI) kit</strong> so business teams can configure, monitor, and adjust agents without writing code.</li>
+    <li><strong>Analytics</strong> that show how agents are performing: response quality, cost per task, and where agents fail or get escalated to a human.</li>
+  </ul>
+  <p>Without this layer, a business that wants to run an AI agent has to assemble each of these pieces on its own, using in-house engineering time, before the agent can be trusted with a single real customer interaction.</p>
+  <h2>Why this matters for a business, not just for engineers</h2>
+  <p>A business operator does not need to understand how an LLM generates text. A business operator does need to know three things before letting an AI agent touch customer data, money, or public communication: what the agent will cost to run at scale, what happens when the agent is wrong, and who can see and correct that failure. An agentic AI platform is built to answer exactly those three questions, in a format a non-technical manager can read, rather than in engineering logs.</p>
+  <p>This is also why "agentic AI" has moved from an engineering topic to a leadership topic. The decision to deploy an AI agent in a customer-facing or financial process is a business risk decision, not only a technical one. A platform that surfaces cost, quality, and error data to a business owner, rather than only to a developer, is what makes that decision possible to make responsibly.</p>
+  <h2>Where Mirai360 AI fits</h2>
+  <p>Mirai360 AI (mirai360ai.in) provides this full stack, LLM gateway, evals, guardrails, cost controls, UI kit, and analytics, as a single platform, so a business does not need to source and integrate each piece separately. A business can adopt the platform in the way that suits its size and technical capacity: run it on its own cloud, have Mirai360 manage it, or have Mirai360's services team build a custom agent on top of it. The platform layer stays the same regardless of which path a business chooses.</p>
+  <h2>What to ask before adopting agentic AI</h2>
+  <p>Before adopting any agentic AI platform, a business owner should be able to answer: What will this cost per month at expected volume? What happens if the agent gives a wrong answer to a customer? Who reviews agent decisions, and how often? Can the business switch the underlying AI model without rebuilding the agent? If a vendor cannot answer these questions in plain terms, that is a signal the platform lacks the guardrail and analytics layer this guide describes, not only a signal about that vendor's communication style.</p>
+  <div class="faq">
+    <h2>FAQ</h2>
+    <dl>
+      <dt>Is an agentic AI platform the same thing as ChatGPT for business?</dt>
+      <dd>No. A tool like ChatGPT is a single conversational interface to an LLM. An agentic AI platform sits underneath multiple AI agents across a business, providing the gateway, evaluation, guardrail, cost, and monitoring layers that let those agents run in production safely.</dd>
+      <dt>Do I need in-house engineers to run an agentic AI platform?</dt>
+      <dd>It depends on the adoption path. Self-hosted deployment typically requires some in-house technical capacity. A managed or custom-built path, such as those offered by Mirai360, is designed for a business without a dedicated engineering team.</dd>
+      <dt>How is cost controlled if an AI agent runs many times a day?</dt>
+      <dd>A platform-level cost control layer tracks usage per agent or per task and can set spending caps or alerts, so cost is visible and bounded rather than discovered only on a monthly bill.</dd>
+      <dt>What happens when an AI agent gets something wrong?</dt>
+      <dd>Guardrails are designed to catch policy violations or clearly unsafe output before it reaches a customer or system. Evaluation tooling is designed to measure how often and in what way an agent fails, so a business can decide whether to adjust the agent, add a human review step, or restrict its scope.</dd>
+    </dl>
+  </div>
+  </article>
+  <div class="cta-box">
+    <h3>Ready to put agents to work?</h3>
+    <p>Tell us how your business runs today. We will show you which path — self-hosted, managed, or custom-built — gets you to production fastest.</p>
+    <a class="btn" href="https://calendly.com/shivang-mirai360/30min" target="_blank" rel="noopener">Talk to us</a>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="wordmark" style="color:var(--fg-bright)">MIRAI<span class="accent">360</span></div>
+      <div class="wordmark-tag" style="color:var(--fg-muted); margin-top:6px">Future Intelligence Systems</div>
+    </div>
+    <div class="footer-meta">Mirai360 AI · <a href="/blog/">Blog</a> · mirai360ai.in</div>
+  </div>
+</footer>
+</body>
+</html>

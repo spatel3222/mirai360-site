@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three paths to AI agents in production: self-hosted, managed, custom-built — Mirai360 AI</title>
+<meta name="description" content="A comparison of the three ways a business can put an AI agent into production: self-hosted, managed, or custom-built by a services team.">
+<link rel="canonical" href="https://mirai360ai.in/blog/three-paths-to-ai-agents-in-production/">
+<meta property="og:title" content="Three paths to AI agents in production: self-hosted, managed, custom-built">
+<meta property="og:description" content="A comparison of the three ways a business can put an AI agent into production: self-hosted, managed, or custom-built by a services team.">
+<meta property="og:url" content="https://mirai360ai.in/blog/three-paths-to-ai-agents-in-production/">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Three paths to AI agents in production: self-hosted, managed, custom-built", "description": "A comparison of the three ways a business can put an AI agent into production: self-hosted, managed, or custom-built by a services team.", "author": {"@type": "Organization", "name": "Mirai360 AI"}, "publisher": {"@type": "Organization", "name": "Mirai360 AI"}, "mainEntityOfPage": "https://mirai360ai.in/blog/three-paths-to-ai-agents-in-production/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which path is cheapest?", "acceptedAnswer": {"@type": "Answer", "text": "This depends on a business's existing infrastructure and staff, and on usage volume; a direct cost comparison should be made against a business's specific numbers rather than assumed in general."}}, {"@type": "Question", "name": "Can we switch paths later, for example from managed to self-hosted?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in principle, since all three paths run on the same underlying platform. The practical effort of switching depends on how much configuration and integration work has already been done."}}, {"@type": "Question", "name": "Do we need our own AI or data science team for the self-hosted path?", "acceptedAnswer": {"@type": "Answer", "text": "Self-hosting requires in-house technical or IT capacity to manage infrastructure, though not necessarily a dedicated data science team, since the platform itself provides the AI tooling."}}, {"@type": "Question", "name": "What is the difference between \"managed\" and \"custom-built\"?", "acceptedAnswer": {"@type": "Answer", "text": "Managed means the business configures a general-purpose platform that a provider operates. Custom-built means a provider's services team designs and builds an agent specific to the business's own process."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #F2F5FA; --surface-0: #E9EEF6; --surface-1: #FFFFFF;
+  --border-0: #E1E8F2; --border-1: #D4DDEB;
+  --fg-bright: #0E1726; --fg-1: #24304A; --fg-2: #3A4557; --fg-muted: #5F6C85; --fg-faint: #8A96AF;
+  --navy: #0B1220;
+  --cobalt: #3A7FD9; --cobalt-dim: #2562B2; --cobalt-bright: #2461B8;
+  --cobalt-bg: #3A7FD912; --cobalt-border: #3A7FD936;
+  --font-display: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+  --font-sans: 'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --radius-sm: 8px; --radius-md: 12px; --radius-pill: 9999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--void); color: var(--fg-2); font-family: var(--font-sans); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; backdrop-filter: blur(14px); background: rgba(11,18,32,0.96); }
+.nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; }
+.nav-logo { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
+.wordmark { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: .08em; color: #fff; line-height: 1; }
+.wordmark .accent { color: var(--cobalt); }
+.wordmark-tag { font-family: var(--font-sans); font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #8A94B2; }
+.nav-links { display: flex; gap: 6px; align-items: center; }
+.nav-links a { color: #C9D2E4; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 7px 13px; border-radius: var(--radius-sm); transition: color .18s, background .18s; }
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.nav-links a.nav-cta { background: var(--cobalt); color: #fff; font-weight: 600; margin-left: 8px; }
+.nav-links a.nav-cta:hover { background: var(--cobalt-dim); }
+@media (max-width: 760px) { .nav-links a:not(.nav-cta) { display: none; } }
+main { max-width: 760px; margin: 0 auto; padding: 140px 28px 90px; }
+.crumb { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 22px; }
+.crumb a { color: var(--cobalt-bright); text-decoration: none; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -.01em; color: var(--fg-bright); margin-bottom: 18px; }
+.meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--border-0); }
+.lede { font-size: 1.12rem; font-weight: 300; color: var(--fg-1); margin-bottom: 34px; }
+article h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; color: var(--fg-bright); margin: 42px 0 14px; letter-spacing: -.005em; }
+article p { margin-bottom: 18px; }
+article ul, article ol { margin: 0 0 18px 22px; }
+article li { margin-bottom: 8px; }
+article strong { color: var(--fg-1); font-weight: 600; }
+article a { color: var(--cobalt-bright); }
+.faq { margin-top: 48px; border: 1px solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); padding: 26px 28px; }
+.faq h2 { margin: 0 0 18px; font-size: 1.2rem; }
+.faq dt { font-weight: 600; color: var(--fg-bright); margin-top: 18px; }
+.faq dt:first-of-type { margin-top: 0; }
+.faq dd { margin: 6px 0 0 0; font-size: .95rem; color: var(--fg-muted); }
+.cta-box { margin-top: 48px; text-align: center; border: 1px solid var(--cobalt-border); background: var(--cobalt-bg); border-radius: var(--radius-md); padding: 34px 28px; }
+.cta-box h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--fg-bright); margin-bottom: 8px; }
+.cta-box p { font-size: .95rem; color: var(--fg-muted); margin-bottom: 20px; }
+.btn { display: inline-flex; font-size: 15px; font-weight: 600; padding: 12px 24px; border-radius: var(--radius-sm); text-decoration: none; background: var(--cobalt); color: #fff; }
+.btn:hover { background: var(--cobalt-dim); }
+footer { border-top: 1px solid var(--border-0); background: var(--surface-0); padding: 40px 28px; }
+.footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.footer-meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-faint); text-align: right; }
+.footer-meta a { color: inherit; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="/" aria-label="Mirai360 AI">
+      <span class="wordmark">MIRAI<span class="accent">360</span></span>
+      <span class="wordmark-tag">Future Intelligence Systems</span>
+    </a>
+    <div class="nav-links">
+      <a href="/#who">Who we are</a>
+      <a href="/#platform">What we do</a>
+      <a href="/#stories">Success stories</a>
+      <a href="/blog/">Blog</a>
+      <a class="nav-cta" href="https://calendly.com/shivang-mirai360/30min" target="_blank" rel="noopener">Talk to us</a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="/blog/">Blog</a> · Platform</div>
+  <h1>Three paths to AI agents in production: self-hosted, managed, custom-built</h1>
+  <div class="meta">Mirai360 AI · 5 min read</div>
+  <p class="lede">There are three practical ways a business can put an AI agent into production: host the platform on the business's own cloud, have a provider manage the platform on the business's behalf, or have a provider's services team design and build a custom agent for a specific process. Each path trades off control, cost, speed, and required in-house technical capacity differently. Choosing the wrong path for a given business's size and team is the most common reason an AI agent project stalls before it delivers value.</p>
+  <article>
+  <h2>Path one: self-hosted</h2>
+  <p>Self-hosted means a business runs the agentic AI platform, the LLM gateway, evaluation tooling, guardrails, cost controls, on its own cloud infrastructure. The business owns the deployment, the data stays inside infrastructure the business controls, and the business's own technical staff configure and maintain the system.</p>
+  <p>This path suits a business that already has an in-house engineering or IT team, that has specific data residency or compliance requirements, or that wants full control over how the platform is configured and where data is stored. The tradeoff is that self-hosting requires ongoing technical attention: someone has to manage updates, monitor the infrastructure, and troubleshoot issues, which is a real and recurring cost even when the underlying platform is free or low-cost to license.</p>
+  <h2>Path two: managed</h2>
+  <p>Managed means a provider, such as Mirai360, hosts and operates the agentic AI platform on the business's behalf. The business configures what it needs through a user interface, but does not manage servers, updates, or infrastructure directly.</p>
+  <p>This path suits a business that wants the control and customization of the platform without carrying the operational burden of running it. It is typically faster to get started than self-hosting, since there is no infrastructure to stand up, and it typically requires less in-house technical staff. The tradeoff is less infrastructure-level control than self-hosting, since the provider operates the underlying system, and an ongoing subscription or usage cost rather than a one-time infrastructure investment.</p>
+  <h2>Path three: custom-built</h2>
+  <p>Custom-built means a provider's services team designs and builds an AI agent tailored to a specific business process, rather than the business configuring a general-purpose platform itself. For Mirai360 AI, this is delivered through its services team, Jarvis.</p>
+  <p>This path suits a business that has a specific, well-defined process it wants automated, such as a workflow that is unique to that business's operations, but that does not have the in-house capacity or the desire to configure the underlying platform itself. A custom-built agent is designed around the business's actual process rather than a generic template, which often produces a better fit but takes longer to deliver than adopting the managed platform directly, and the ongoing relationship with the services team, rather than only a software license, is part of the cost.</p>
+  <h2>How to choose between the three</h2>
+  <p>The right path depends on three factors: the business's in-house technical capacity, how specific or generic the target process is, and how much control the business needs over infrastructure and data.</p>
+  <p>A business with an engineering team, strict data control requirements, and the willingness to maintain a system in-house is often best served by self-hosting. A business without a dedicated technical team, that wants to move quickly and configure agents itself through a straightforward interface, is often best served by a managed platform. A business with a specific process that a generic platform configuration will not fit well, and that prefers a hands-off relationship where a specialist team builds and maintains the agent, is often best served by a custom-built engagement.</p>
+  <p>These paths are not mutually exclusive over time. A business might start managed to prove out value on one process, then later self-host as its in-house technical capacity grows, or commission a custom-built agent for one especially business-specific workflow while running everything else on the managed platform.</p>
+  <h2>A simple way to decide</h2>
+  <p>A business operator without a technical background can usually narrow the choice with three plain questions. First, does the business already employ people who can maintain servers and troubleshoot infrastructure day to day? If not, self-hosting is unlikely to be the right starting point, regardless of its other advantages. Second, is the process the business wants to automate close to how other businesses in the same industry already work, or is it distinctive to this business alone? A close-to-standard process is usually served well by a managed platform configured by the business's own staff. A distinctive process often benefits from a services team designing the agent around it directly. Third, how much time does the business have before it needs the agent running? Self-hosting and custom-built engagements both tend to take longer to reach a working first version than adopting a managed platform, since both involve more setup work before the first real interaction.</p>
+  <p>None of these three questions has a universally correct answer. They are meant to surface which tradeoff, control versus speed, generic versus tailored, in-house effort versus reliance on a provider, matters most for a given business at a given point in time.</p>
+  <h2>Where Mirai360 AI fits</h2>
+  <p>Mirai360 AI (mirai360ai.in) offers all three paths on the same underlying platform, the LLM gateway, evals, guardrails, cost controls, UI kit, and analytics described elsewhere on this site, so a business is not locked into one adoption model. A business can self-host the platform, have Mirai360 manage it, or have Mirai360's services team, Jarvis, build a custom agent, and can move between these paths as its needs change without starting from a different technology base each time.</p>
+  <div class="faq">
+    <h2>FAQ</h2>
+    <dl>
+      <dt>Which path is cheapest?</dt>
+      <dd>This depends on a business's existing infrastructure and staff, and on usage volume; a direct cost comparison should be made against a business's specific numbers rather than assumed in general.</dd>
+      <dt>Can we switch paths later, for example from managed to self-hosted?</dt>
+      <dd>Yes, in principle, since all three paths run on the same underlying platform. The practical effort of switching depends on how much configuration and integration work has already been done.</dd>
+      <dt>Do we need our own AI or data science team for the self-hosted path?</dt>
+      <dd>Self-hosting requires in-house technical or IT capacity to manage infrastructure, though not necessarily a dedicated data science team, since the platform itself provides the AI tooling.</dd>
+      <dt>What is the difference between "managed" and "custom-built"?</dt>
+      <dd>Managed means the business configures a general-purpose platform that a provider operates. Custom-built means a provider's services team designs and builds an agent specific to the business's own process.</dd>
+    </dl>
+  </div>
+  </article>
+  <div class="cta-box">
+    <h3>Ready to put agents to work?</h3>
+    <p>Tell us how your business runs today. We will show you which path — self-hosted, managed, or custom-built — gets you to production fastest.</p>
+    <a class="btn" href="https://calendly.com/shivang-mirai360/30min" target="_blank" rel="noopener">Talk to us</a>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="wordmark" style="color:var(--fg-bright)">MIRAI<span class="accent">360</span></div>
+      <div class="wordmark-tag" style="color:var(--fg-muted); margin-top:6px">Future Intelligence Systems</div>
+    </div>
+    <div class="footer-meta">Mirai360 AI · <a href="/blog/">Blog</a> · mirai360ai.in</div>
+  </div>
+</footer>
+</body>
+</html>

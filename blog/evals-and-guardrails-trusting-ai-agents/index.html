@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evals and guardrails: how to trust an AI agent with real work — Mirai360 AI</title>
+<meta name="description" content="What evals and guardrails are, how they differ, and why both are required before a business lets an AI agent handle real work.">
+<link rel="canonical" href="https://mirai360ai.in/blog/evals-and-guardrails-trusting-ai-agents/">
+<meta property="og:title" content="Evals and guardrails: how to trust an AI agent with real work">
+<meta property="og:description" content="What evals and guardrails are, how they differ, and why both are required before a business lets an AI agent handle real work.">
+<meta property="og:url" content="https://mirai360ai.in/blog/evals-and-guardrails-trusting-ai-agents/">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Evals and guardrails: how to trust an AI agent with real work", "description": "What evals and guardrails are, how they differ, and why both are required before a business lets an AI agent handle real work.", "author": {"@type": "Organization", "name": "Mirai360 AI"}, "publisher": {"@type": "Organization", "name": "Mirai360 AI"}, "mainEntityOfPage": "https://mirai360ai.in/blog/evals-and-guardrails-trusting-ai-agents/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between an eval and a guardrail, in one sentence?", "acceptedAnswer": {"@type": "Answer", "text": "An eval measures agent quality on a set of test cases over time; a guardrail checks every live response in real time and blocks specific rule violations before they reach a person."}}, {"@type": "Question", "name": "Do evals and guardrails slow down the AI agent's response?", "acceptedAnswer": {"@type": "Answer", "text": "Guardrails run in real time and add some processing step to each response; the specific impact depends on implementation and should be confirmed with a given vendor. Evals typically run separately from live traffic and do not affect response speed."}}, {"@type": "Question", "name": "Who decides what the guardrail rules are?", "acceptedAnswer": {"@type": "Answer", "text": "The business should set or approve the guardrail rules, since those rules reflect the business's own policies, such as what an agent is and is not allowed to say or do."}}, {"@type": "Question", "name": "How often should evals be re-run after an AI agent goes live?", "acceptedAnswer": {"@type": "Answer", "text": "This depends on how often the underlying model or the agent's instructions change, and on how critical the process is; a business handling financial or customer-facing decisions should re-run evals more frequently than a low-stakes internal tool."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #F2F5FA; --surface-0: #E9EEF6; --surface-1: #FFFFFF;
+  --border-0: #E1E8F2; --border-1: #D4DDEB;
+  --fg-bright: #0E1726; --fg-1: #24304A; --fg-2: #3A4557; --fg-muted: #5F6C85; --fg-faint: #8A96AF;
+  --navy: #0B1220;
+  --cobalt: #3A7FD9; --cobalt-dim: #2562B2; --cobalt-bright: #2461B8;
+  --cobalt-bg: #3A7FD912; --cobalt-border: #3A7FD936;
+  --font-display: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+  --font-sans: 'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --radius-sm: 8px; --radius-md: 12px; --radius-pill: 9999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--void); color: var(--fg-2); font-family: var(--font-sans); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; backdrop-filter: blur(14px); background: rgba(11,18,32,0.96); }
+.nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; }
+.nav-logo { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
+.wordmark { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: .08em; color: #fff; line-height: 1; }
+.wordmark .accent { color: var(--cobalt); }
+.wordmark-tag { font-family: var(--font-sans); font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #8A94B2; }
+.nav-links { display: flex; gap: 6px; align-items: center; }
+.nav-links a { color: #C9D2E4; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 7px 13px; border-radius: var(--radius-sm); transition: color .18s, background .18s; }
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.nav-links a.nav-cta { background: var(--cobalt); color: #fff; font-weight: 600; margin-left: 8px; }
+.nav-links a.nav-cta:hover { background: var(--cobalt-dim); }
+@media (max-width: 760px) { .nav-links a:not(.nav-cta) { display: none; } }
+main { max-width: 760px; margin: 0 auto; padding: 140px 28px 90px; }
+.crumb { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 22px; }
+.crumb a { color: var(--cobalt-bright); text-decoration: none; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -.01em; color: var(--fg-bright); margin-bottom: 18px; }
+.meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--border-0); }
+.lede { font-size: 1.12rem; font-weight: 300; color: var(--fg-1); margin-bottom: 34px; }
+article h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; color: var(--fg-bright); margin: 42px 0 14px; letter-spacing: -.005em; }
+article p { margin-bottom: 18px; }
+article ul, article ol { margin: 0 0 18px 22px; }
+article li { margin-bottom: 8px; }
+article strong { color: var(--fg-1); font-weight: 600; }
+article a { color: var(--cobalt-bright); }
+.faq { margin-top: 48px; border: 1px solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); padding: 26px 28px; }
+.faq h2 { margin: 0 0 18px; font-size: 1.2rem; }
+.faq dt { font-weight: 600; color: var(--fg-bright); margin-top: 18px; }
+.faq dt:first-of-type { margin-top: 0; }
+.faq dd { margin: 6px 0 0 0; font-size: .95rem; color: var(--fg-muted); }
+.cta-box { margin-top: 48px; text-align: center; border: 1px solid var(--cobalt-border); background: var(--cobalt-bg); border-radius: var(--radius-md); padding: 34px 28px; }
+.cta-box h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--fg-bright); margin-bottom: 8px; }
+.cta-box p { font-size: .95rem; color: var(--fg-muted); margin-bottom: 20px; }
+.btn { display: inline-flex; font-size: 15px; font-weight: 600; padding: 12px 24px; border-radius: var(--radius-sm); text-decoration: none; background: var(--cobalt); color: #fff; }
+.btn:hover { background: var(--cobalt-dim); }
+footer { border-top: 1px solid var(--border-0); background: var(--surface-0); padding: 40px 28px; }
+.footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.footer-meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-faint); text-align: right; }
+.footer-meta a { color: inherit; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="/" aria-label="Mirai360 AI">
+      <span class="wordmark">MIRAI<span class="accent">360</span></span>
+      <span class="wordmark-tag">Future Intelligence Systems</span>
+    </a>
+    <div class="nav-links">
+      <a href="/#who">Who we are</a>
+      <a href="/#platform">What we do</a>
+      <a href="/#stories">Success stories</a>
+      <a href="/blog/">Blog</a>
+      <a class="nav-cta" href="https://calendly.com/shivang-mirai360/30min" target="_blank" rel="noopener">Talk to us</a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="/blog/">Blog</a> · Platform</div>
+  <h1>Evals and guardrails: how to trust an AI agent with real work</h1>
+  <div class="meta">Mirai360 AI · 4 min read</div>
+  <p class="lede">Evals and guardrails are the two mechanisms that let a business measure whether an AI agent is good enough to use, and stop that agent from causing harm when it is not. Evaluations ("evals") test an agent's output against known-good examples, before and after deployment, to measure quality over time. Guardrails check an agent's output in real time, as it happens, and block or flag anything that violates a rule the business has set. A business operator does not need to build either of these from scratch, but does need to know they exist before trusting an AI agent with a customer, an employee, or a financial process.</p>
+  <article>
+  <h2>Why "it seemed to work in testing" is not enough</h2>
+  <p>A Large Language Model (LLM) does not produce the exact same output every time, even for the same input, and its behavior can shift when the underlying model is updated by its provider. This means a demo that worked well once is not evidence that an AI agent will keep working well at scale, across thousands of real interactions, or after a model update the business did not initiate. Evals and guardrails exist because "it worked when we tried it" is not a sufficient standard for something handling real customers or real money.</p>
+  <h2>What an eval actually is</h2>
+  <p>An eval is a structured test: a set of example inputs paired with known-good, or at least known-acceptable, outputs, run against the AI agent to measure how often the agent's actual output matches what was expected. Evals can check for factual accuracy, tone, whether the agent followed a required process, or whether the agent correctly declined to answer something outside its scope.</p>
+  <p>Evals matter at two points in an agent's life. Before deployment, they establish whether an agent is good enough to launch at all, and against which use cases it is not. After deployment, they are re-run regularly, particularly after any change to the agent's instructions or its underlying model, to catch quality drift before a business notices it through customer complaints instead.</p>
+  <h2>What a guardrail actually is</h2>
+  <p>A guardrail is a real-time check applied to an agent's output before that output reaches a customer, an employee, or another system. Where an eval measures quality on a sample of test cases, a guardrail acts on every single live interaction. A guardrail might block an agent from disclosing information it should not disclose, from taking an action above a spending limit, from using language that violates a business's communication policy, or from responding to a topic entirely outside its intended scope.</p>
+  <p>The distinction matters practically: evals tell a business how well an agent is doing on average. Guardrails stop the worst individual failures from reaching a real person, regardless of how the agent is doing on average. A business needs both, because a good average score does not prevent a single serious failure, and a guardrail alone does not tell a business whether the agent is actually good at its job.</p>
+  <h2>What this looks like for a business operator, without technical jargon</h2>
+  <p>A useful way for a non-technical operator to think about this: an eval is a report card, run regularly, showing how the agent is performing against a standard the business set. A guardrail is a checkpoint every response passes through, checking for specific rule violations, before anything reaches a customer. A business does not need to write the underlying test logic itself, but should expect to see the report card and to be able to set or adjust the checkpoint rules, since those rules encode the business's own policies, not a generic standard.</p>
+  <h2>Questions to ask before trusting an AI agent with real work</h2>
+  <p>Before a business puts an AI agent in front of customers or inside a financial process, an operator should be able to answer: What was this agent's eval score before launch, and against what test set? How often are evals re-run after launch? What specific rules do the guardrails enforce, and can the business change them? And what happens, concretely, when a guardrail blocks a response, does the interaction fail silently, or does it route to a person? A vendor unable to answer these in specific terms is likely offering an AI agent without a measured quality or safety layer underneath it.</p>
+  <h2>Where Mirai360 AI fits</h2>
+  <p>Evaluation tooling and guardrails are both core components of the Mirai360 AI (mirai360ai.in) platform, alongside the LLM gateway, cost controls, a user interface kit, and analytics. This means a business adopting Mirai360, whether self-hosted, managed, or through a custom-built agent from Mirai360's services team, gets both the report card and the checkpoint as part of the platform, rather than having to commission or build them separately before an agent can be trusted with real work.</p>
+  <div class="faq">
+    <h2>FAQ</h2>
+    <dl>
+      <dt>What is the difference between an eval and a guardrail, in one sentence?</dt>
+      <dd>An eval measures agent quality on a set of test cases over time; a guardrail checks every live response in real time and blocks specific rule violations before they reach a person.</dd>
+      <dt>Do evals and guardrails slow down the AI agent's response?</dt>
+      <dd>Guardrails run in real time and add some processing step to each response; the specific impact depends on implementation and should be confirmed with a given vendor. Evals typically run separately from live traffic and do not affect response speed.</dd>
+      <dt>Who decides what the guardrail rules are?</dt>
+      <dd>The business should set or approve the guardrail rules, since those rules reflect the business's own policies, such as what an agent is and is not allowed to say or do.</dd>
+      <dt>How often should evals be re-run after an AI agent goes live?</dt>
+      <dd>This depends on how often the underlying model or the agent's instructions change, and on how critical the process is; a business handling financial or customer-facing decisions should re-run evals more frequently than a low-stakes internal tool.</dd>
+    </dl>
+  </div>
+  </article>
+  <div class="cta-box">
+    <h3>Ready to put agents to work?</h3>
+    <p>Tell us how your business runs today. We will show you which path — self-hosted, managed, or custom-built — gets you to production fastest.</p>
+    <a class="btn" href="https://calendly.com/shivang-mirai360/30min" target="_blank" rel="noopener">Talk to us</a>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="wordmark" style="color:var(--fg-bright)">MIRAI<span class="accent">360</span></div>
+      <div class="wordmark-tag" style="color:var(--fg-muted); margin-top:6px">Future Intelligence Systems</div>
+    </div>
+    <div class="footer-meta">Mirai360 AI · <a href="/blog/">Blog</a> · mirai360ai.in</div>
+  </div>
+</footer>
+</body>
+</html>

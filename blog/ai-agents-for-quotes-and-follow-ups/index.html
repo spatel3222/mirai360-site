@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI agents for quotes and follow-ups: the fastest return for an SME — Mirai360 AI</title>
+<meta name="description" content="Why quoting and follow-up work is the first place an SME should deploy AI agents, what an agent actually does, and how to start without hiring engineers.">
+<link rel="canonical" href="https://mirai360ai.in/blog/ai-agents-for-quotes-and-follow-ups/">
+<meta property="og:title" content="AI agents for quotes and follow-ups: the fastest return for an SME">
+<meta property="og:description" content="Why quoting and follow-up work is the first place an SME should deploy AI agents, what an agent actually does, and how to start without hiring engineers.">
+<meta property="og:url" content="https://mirai360ai.in/blog/ai-agents-for-quotes-and-follow-ups/">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI agents for quotes and follow-ups: the fastest return for an SME", "description": "Why quoting and follow-up work is the first place an SME should deploy AI agents, what an agent actually does, and how to start without hiring engineers.", "author": {"@type": "Organization", "name": "Mirai360 AI"}, "publisher": {"@type": "Organization", "name": "Mirai360 AI"}, "mainEntityOfPage": "https://mirai360ai.in/blog/ai-agents-for-quotes-and-follow-ups/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need technical staff to run an AI quoting agent?", "acceptedAnswer": {"@type": "Answer", "text": "No. A platform approach means the technical components — model access, guardrails, logging, and cost controls — are provided for you. Your role is to define the rules: which prices apply, which discounts are allowed, and which quotes need human approval. Mirai360, for example, offers a managed option where the platform team operates the system and your team only reviews the agent's output."}}, {"@type": "Question", "name": "Will the agent send wrong prices to customers?", "acceptedAnswer": {"@type": "Answer", "text": "The agent reads prices only from sources you approve, and guardrails block the agent from inventing figures. For additional safety, you can require human approval on every quote at the start, then relax that requirement for routine, low-value quotes once the agent has proven reliable in your own records."}}, {"@type": "Question", "name": "How is an agent different from the email templates I already use?", "acceptedAnswer": {"@type": "Answer", "text": "A template still requires a person to notice the enquiry, look up the prices, fill in the details, and remember the follow-up. An agent performs those steps itself and only involves a person at the approval points you define. The template saves typing; the agent saves the whole workflow."}}, {"@type": "Question", "name": "What does a project like this cost?", "acceptedAnswer": {"@type": "Answer", "text": "The cost depends on enquiry volume, the systems the agent must connect to, and whether you self-host, use a managed service, or commission a custom build. Rather than trusting a generic figure, ask a provider for a quote based on your actual volumes, and compare that quote against the value of the orders you currently lose to slow responses and missed follow-ups."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #F2F5FA; --surface-0: #E9EEF6; --surface-1: #FFFFFF;
+  --border-0: #E1E8F2; --border-1: #D4DDEB;
+  --fg-bright: #0E1726; --fg-1: #24304A; --fg-2: #3A4557; --fg-muted: #5F6C85; --fg-faint: #8A96AF;
+  --navy: #0B1220;
+  --cobalt: #3A7FD9; --cobalt-dim: #2562B2; --cobalt-bright: #2461B8;
+  --cobalt-bg: #3A7FD912; --cobalt-border: #3A7FD936;
+  --font-display: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+  --font-sans: 'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --radius-sm: 8px; --radius-md: 12px; --radius-pill: 9999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--void); color: var(--fg-2); font-family: var(--font-sans); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; backdrop-filter: blur(14px); background: rgba(11,18,32,0.96); }
+.nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; }
+.nav-logo { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
+.wordmark { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: .08em; color: #fff; line-height: 1; }
+.wordmark .accent { color: var(--cobalt); }
+.wordmark-tag { font-family: var(--font-sans); font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #8A94B2; }
+.nav-links { display: flex; gap: 6px; align-items: center; }
+.nav-links a { color: #C9D2E4; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 7px 13px; border-radius: var(--radius-sm); transition: color .18s, background .18s; }
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.nav-links a.nav-cta { background: var(--cobalt); color: #fff; font-weight: 600; margin-left: 8px; }
+.nav-links a.nav-cta:hover { background: var(--cobalt-dim); }
+@media (max-width: 760px) { .nav-links a:not(.nav-cta) { display: none; } }
+main { max-width: 760px; margin: 0 auto; padding: 140px 28px 90px; }
+.crumb { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 22px; }
+.crumb a { color: var(--cobalt-bright); text-decoration: none; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -.01em; color: var(--fg-bright); margin-bottom: 18px; }
+.meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--border-0); }
+.lede { font-size: 1.12rem; font-weight: 300; color: var(--fg-1); margin-bottom: 34px; }
+article h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; color: var(--fg-bright); margin: 42px 0 14px; letter-spacing: -.005em; }
+article p { margin-bottom: 18px; }
+article ul, article ol { margin: 0 0 18px 22px; }
+article li { margin-bottom: 8px; }
+article strong { color: var(--fg-1); font-weight: 600; }
+article a { color: var(--cobalt-bright); }
+.faq { margin-top: 48px; border: 1px solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); padding: 26px 28px; }
+.faq h2 { margin: 0 0 18px; font-size: 1.2rem; }
+.faq dt { font-weight: 600; color: var(--fg-bright); margin-top: 18px; }
+.faq dt:first-of-type { margin-top: 0; }
+.faq dd { margin: 6px 0 0 0; font-size: .95rem; color: var(--fg-muted); }
+.cta-box { margin-top: 48px; text-align: center; border: 1px solid var(--cobalt-border); background: var(--cobalt-bg); border-radius: var(--radius-md); padding: 34px 28px; }
+.cta-box h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--fg-bright); margin-bottom: 8px; }
+.cta-box p { font-size: .95rem; color: var(--fg-muted); margin-bottom: 20px; }
+.btn { display: inline-flex; font-size: 15px; font-weight: 600; padding: 12px 24px; border-radius: var(--radius-sm); text-decoration: none; background: var(--cobalt); color: #fff; }
+.btn:hover { background: var(--cobalt-dim); }
+footer { border-top: 1px solid var(--border-0); background: var(--surface-0); padding: 40px 28px; }
+.footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.footer-meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-faint); text-align: right; }
+.footer-meta a { color: inherit; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="/" aria-label="Mirai360 AI">
+      <span class="wordmark">MIRAI<span class="accent">360</span></span>
+      <span class="wordmark-tag">Future Intelligence Systems</span>
+    </a>
+    <div class="nav-links">
+      <a href="/#who">Who we are</a>
+      <a href="/#platform">What we do</a>
+      <a href="/#stories">Success stories</a>
+      <a href="/blog/">Blog</a>
+      <a class="nav-cta" href="https://calendly.com/shivang-mirai360/30min" target="_blank" rel="noopener">Talk to us</a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="/blog/">Blog</a> · Operations</div>
+  <h1>AI agents for quotes and follow-ups: the fastest return for an SME</h1>
+  <div class="meta">Mirai360 AI · 5 min read</div>
+  <p class="lede">For most Small and Medium-sized Enterprises (SMEs), the fastest return from Artificial Intelligence (AI) does not come from a chatbot on the website. The fastest return comes from putting AI agents to work on quotes and follow-ups, because quoting and follow-up work is repetitive, rule-bound, and directly tied to revenue. An enquiry that receives a quote quickly, and a quote that receives a timely follow-up, is more likely to become an order.</p>
+  <article>
+  <h2>Why quotes and follow-ups leak revenue</h2>
+  <p>Consider how a typical enquiry moves through an SME. A prospect sends an email or fills in a form. Someone in the office reads the enquiry, looks up prices, checks stock or capacity, drafts a quote, and sends the quote back. If the prospect does not reply, someone must remember to follow up. Each of those steps depends on a person being available, and each step adds delay.</p>
+  <p>The delay is where revenue leaks. Prospects often send the same enquiry to several suppliers, and the supplier who responds first with a clear, accurate quote holds an advantage. Follow-ups leak revenue in a quieter way: a quote that nobody chases simply expires. The owner rarely sees this loss on any report, because a quote that dies of silence leaves no record of failure.</p>
+  <h2>What an AI agent actually does here</h2>
+  <p>An AI agent is software built around a Large Language Model (LLM) that can read information, make decisions within rules you set, and take actions in your existing systems. An agent differs from a chatbot in one important way: a chatbot only talks, while an agent completes work.</p>
+  <p>Applied to quoting, an agent can do the following:</p>
+  <ul>
+    <li>Read an incoming enquiry from email or a web form and extract the products, quantities, and delivery requirements the prospect described.</li>
+    <li>Look up current prices and availability in your price list, spreadsheet, or Enterprise Resource Planning (ERP) system.</li>
+    <li>Draft a quote in your standard format, using your terms and your wording.</li>
+    <li>Route the draft to a person for approval when the value or the discount exceeds a threshold you define, and send the quote directly when the request falls inside normal rules.</li>
+    <li>Record the quote in your Customer Relationship Management (CRM) system or tracking sheet.</li>
+  </ul>
+  <p>Applied to follow-ups, the same agent can watch the list of open quotes, send a polite follow-up message at intervals you choose, escalate to a salesperson when a prospect replies with a question, and mark quotes as won, lost, or expired so your pipeline stays honest.</p>
+  <h2>The rules stay yours</h2>
+  <p>A reasonable worry is that an agent will promise a discount you never approved or quote a price from an outdated list. A well-built agent platform addresses this worry with guardrails: explicit limits on what the agent may say and do. You define the price sources the agent may read, the discount range the agent may offer, and the situations that must go to a person. Every message the agent sends is logged, so you can review what was said to whom.</p>
+  <p>This design matters more than the intelligence of the underlying model. The value of an agent for an SME is not clever conversation; the value is consistent execution of your own rules, at any hour, without fatigue.</p>
+  <h2>Why this is the fastest return</h2>
+  <p>Three properties make quoting and follow-up the natural first project.</p>
+  <p>First, the work is well-defined. Your business already has prices, terms, and a quote format, so the agent has clear material to work from and clear rules to follow.</p>
+  <p>Second, the result is measurable. You can count quotes sent, measure the time from enquiry to quote, and count follow-ups completed, before and after the agent starts. You do not need a consultant to tell you whether the change worked.</p>
+  <p>Third, the risk is contained. A quote is a document a person can review before it goes out. You can start with the agent drafting and a person approving every quote, then widen the agent's authority as trust builds.</p>
+  <h2>What you need to start</h2>
+  <p>You do not need a data science team. You need three things: a written description of how quoting works today, access to your price information, and a decision about where human approval sits. Platforms such as Mirai360 supply the technical layer — the LLM gateway that connects to models, the guardrails, the cost controls, and the dashboards — so the work on your side is describing your process, not building software.</p>
+  <p>If your business runs on common tools such as shared inboxes, spreadsheets, and a CRM, an agent can usually connect to those tools directly. If your process lives in one person's head, the first step is writing that process down; the exercise is valuable even before any agent exists.</p>
+  <h2>How to judge success</h2>
+  <p>Set expectations before the agent goes live, and measure against them. Useful measures include the time from enquiry to quote, the share of quotes that receive at least one follow-up, and the share of quotes that reach a recorded outcome instead of going silent. Avoid judging the project on vague impressions; the numbers from your own systems are the only evidence that matters.</p>
+  <p>Start small, review weekly, and expand the agent's scope only when the numbers support the expansion. An SME that follows this discipline treats AI as an operational tool, which is exactly what AI should be.</p>
+  <div class="faq">
+    <h2>FAQ</h2>
+    <dl>
+      <dt>Do I need technical staff to run an AI quoting agent?</dt>
+      <dd>No. A platform approach means the technical components — model access, guardrails, logging, and cost controls — are provided for you. Your role is to define the rules: which prices apply, which discounts are allowed, and which quotes need human approval. Mirai360, for example, offers a managed option where the platform team operates the system and your team only reviews the agent's output.</dd>
+      <dt>Will the agent send wrong prices to customers?</dt>
+      <dd>The agent reads prices only from sources you approve, and guardrails block the agent from inventing figures. For additional safety, you can require human approval on every quote at the start, then relax that requirement for routine, low-value quotes once the agent has proven reliable in your own records.</dd>
+      <dt>How is an agent different from the email templates I already use?</dt>
+      <dd>A template still requires a person to notice the enquiry, look up the prices, fill in the details, and remember the follow-up. An agent performs those steps itself and only involves a person at the approval points you define. The template saves typing; the agent saves the whole workflow.</dd>
+      <dt>What does a project like this cost?</dt>
+      <dd>The cost depends on enquiry volume, the systems the agent must connect to, and whether you self-host, use a managed service, or commission a custom build. Rather than trusting a generic figure, ask a provider for a quote based on your actual volumes, and compare that quote against the value of the orders you currently lose to slow responses and missed follow-ups.</dd>
+    </dl>
+  </div>
+  </article>
+  <div class="cta-box">
+    <h3>Ready to put agents to work?</h3>
+    <p>Tell us how your business runs today. We will show you which path — self-hosted, managed, or custom-built — gets you to production fastest.</p>
+    <a class="btn" href="https://calendly.com/shivang-mirai360/30min" target="_blank" rel="noopener">Talk to us</a>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="wordmark" style="color:var(--fg-bright)">MIRAI<span class="accent">360</span></div>
+      <div class="wordmark-tag" style="color:var(--fg-muted); margin-top:6px">Future Intelligence Systems</div>
+    </div>
+    <div class="footer-meta">Mirai360 AI · <a href="/blog/">Blog</a> · mirai360ai.in</div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What agentic AI platforms change for law firms — Mirai360 AI</title>
+<meta name="description" content="How agentic AI platforms change law firm operations: intake, document review, drafting support, and matter administration, with confidentiality intact.">
+<link rel="canonical" href="https://mirai360ai.in/blog/agentic-ai-for-law-firms/">
+<meta property="og:title" content="What agentic AI platforms change for law firms">
+<meta property="og:description" content="How agentic AI platforms change law firm operations: intake, document review, drafting support, and matter administration, with confidentiality intact.">
+<meta property="og:url" content="https://mirai360ai.in/blog/agentic-ai-for-law-firms/">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What agentic AI platforms change for law firms", "description": "How agentic AI platforms change law firm operations: intake, document review, drafting support, and matter administration, with confidentiality intact.", "author": {"@type": "Organization", "name": "Mirai360 AI"}, "publisher": {"@type": "Organization", "name": "Mirai360 AI"}, "mainEntityOfPage": "https://mirai360ai.in/blog/agentic-ai-for-law-firms/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is client data safe with an agentic AI platform?", "acceptedAnswer": {"@type": "Answer", "text": "Safety depends on the deployment, so make deployment the first question you ask any provider. Running the platform inside the firm's own cloud keeps privileged material within infrastructure the firm controls. Whatever the deployment, require full audit logs, matter-level access controls, and contractual terms confirming that client data is not used to train anyone else's models."}}, {"@type": "Question", "name": "Will AI agents give legal advice to our clients?", "acceptedAnswer": {"@type": "Answer", "text": "Not in a properly configured system. Guardrails restrict agents to preparation work — intake summaries, document analysis, drafts for review — and block any advice from leaving the firm without a lawyer's approval. The agent prepares; the lawyer advises."}}, {"@type": "Question", "name": "How do we know the agent's summaries are reliable?", "acceptedAnswer": {"@type": "Answer", "text": "Test before trusting. A credible platform includes evaluation tools that score the agent's output against known-correct answers on your own documents, so the firm holds evidence of accuracy rather than a vendor's assurance. In operation, every summary point should cite the source passage, making review a matter of checking rather than re-reading."}}, {"@type": "Question", "name": "Do we need our own technology team to run this?", "acceptedAnswer": {"@type": "Answer", "text": "No. A firm can choose a managed deployment, where the platform provider operates the system, or commission a custom build; a firm with an existing Information Technology (IT) function can self-host instead. The firm's essential contribution is not technical: partners must define the workflows, the approval points, and the confidentiality rules the agents will enforce."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #F2F5FA; --surface-0: #E9EEF6; --surface-1: #FFFFFF;
+  --border-0: #E1E8F2; --border-1: #D4DDEB;
+  --fg-bright: #0E1726; --fg-1: #24304A; --fg-2: #3A4557; --fg-muted: #5F6C85; --fg-faint: #8A96AF;
+  --navy: #0B1220;
+  --cobalt: #3A7FD9; --cobalt-dim: #2562B2; --cobalt-bright: #2461B8;
+  --cobalt-bg: #3A7FD912; --cobalt-border: #3A7FD936;
+  --font-display: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+  --font-sans: 'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --radius-sm: 8px; --radius-md: 12px; --radius-pill: 9999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--void); color: var(--fg-2); font-family: var(--font-sans); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; backdrop-filter: blur(14px); background: rgba(11,18,32,0.96); }
+.nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; }
+.nav-logo { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
+.wordmark { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: .08em; color: #fff; line-height: 1; }
+.wordmark .accent { color: var(--cobalt); }
+.wordmark-tag { font-family: var(--font-sans); font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #8A94B2; }
+.nav-links { display: flex; gap: 6px; align-items: center; }
+.nav-links a { color: #C9D2E4; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 7px 13px; border-radius: var(--radius-sm); transition: color .18s, background .18s; }
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.nav-links a.nav-cta { background: var(--cobalt); color: #fff; font-weight: 600; margin-left: 8px; }
+.nav-links a.nav-cta:hover { background: var(--cobalt-dim); }
+@media (max-width: 760px) { .nav-links a:not(.nav-cta) { display: none; } }
+main { max-width: 760px; margin: 0 auto; padding: 140px 28px 90px; }
+.crumb { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 22px; }
+.crumb a { color: var(--cobalt-bright); text-decoration: none; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -.01em; color: var(--fg-bright); margin-bottom: 18px; }
+.meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--border-0); }
+.lede { font-size: 1.12rem; font-weight: 300; color: var(--fg-1); margin-bottom: 34px; }
+article h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; color: var(--fg-bright); margin: 42px 0 14px; letter-spacing: -.005em; }
+article p { margin-bottom: 18px; }
+article ul, article ol { margin: 0 0 18px 22px; }
+article li { margin-bottom: 8px; }
+article strong { color: var(--fg-1); font-weight: 600; }
+article a { color: var(--cobalt-bright); }
+.faq { margin-top: 48px; border: 1px solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); padding: 26px 28px; }
+.faq h2 { margin: 0 0 18px; font-size: 1.2rem; }
+.faq dt { font-weight: 600; color: var(--fg-bright); margin-top: 18px; }
+.faq dt:first-of-type { margin-top: 0; }
+.faq dd { margin: 6px 0 0 0; font-size: .95rem; color: var(--fg-muted); }
+.cta-box { margin-top: 48px; text-align: center; border: 1px solid var(--cobalt-border); background: var(--cobalt-bg); border-radius: var(--radius-md); padding: 34px 28px; }
+.cta-box h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--fg-bright); margin-bottom: 8px; }
+.cta-box p { font-size: .95rem; color: var(--fg-muted); margin-bottom: 20px; }
+.btn { display: inline-flex; font-size: 15px; font-weight: 600; padding: 12px 24px; border-radius: var(--radius-sm); text-decoration: none; background: var(--cobalt); color: #fff; }
+.btn:hover { background: var(--cobalt-dim); }
+footer { border-top: 1px solid var(--border-0); background: var(--surface-0); padding: 40px 28px; }
+.footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.footer-meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-faint); text-align: right; }
+.footer-meta a { color: inherit; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="/" aria-label="Mirai360 AI">
+      <span class="wordmark">MIRAI<span class="accent">360</span></span>
+      <span class="wordmark-tag">Future Intelligence Systems</span>
+    </a>
+    <div class="nav-links">
+      <a href="/#who">Who we are</a>
+      <a href="/#platform">What we do</a>
+      <a href="/#stories">Success stories</a>
+      <a href="/blog/">Blog</a>
+      <a class="nav-cta" href="https://calendly.com/shivang-mirai360/30min" target="_blank" rel="noopener">Talk to us</a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="/blog/">Blog</a> · Legal</div>
+  <h1>What agentic AI platforms change for law firms</h1>
+  <div class="meta">Mirai360 AI · 5 min read</div>
+  <p class="lede">A law firm sells judgement, but a law firm spends most of the working day on tasks that surround judgement: intake, document review, drafting from precedent, and matter administration. Agentic Artificial Intelligence (AI) platforms change the economics of that surrounding work by letting software agents complete the routine steps under the firm's own rules, inside infrastructure the firm controls. The lawyers keep the judgement; the agents absorb the processing.</p>
+  <article>
+  <h2>From chatbots to agents</h2>
+  <p>Most lawyers have now tried a chatbot built on a Large Language Model (LLM) and formed a view, often a sceptical one. That scepticism is healthy, but a chatbot is not what an agentic platform provides. A chatbot answers questions in a conversation window. An agent is software that uses an LLM to read material, make decisions within defined limits, and take actions in the firm's systems — filing a document, updating a matter record, drafting a letter for review, or routing a query to the right fee earner.</p>
+  <p>The distinction matters because the value in a law firm is not conversation; the value is throughput on structured work with the firm's standards enforced at every step.</p>
+  <h2>Where agents fit in a firm</h2>
+  <p>Four areas of a firm's operations suit agents well, because the work in each area is high-volume, rule-bound, and currently consumes fee-earner or support-staff time.</p>
+  <p><strong>Client intake.</strong> An agent can take an enquiry from the website, email, or telephone transcript, gather the facts a first assessment needs, run the conflict check against the firm's records, and assemble a structured intake summary for a lawyer's decision. The prospective client receives a prompt, consistent response; the lawyer receives a file instead of a fragment.</p>
+  <p><strong>Document review and summarisation.</strong> An agent can read a bundle — contracts, correspondence, disclosure — and produce structured summaries, chronologies, and flagged clauses against a checklist the firm defines. The lawyer reviews the flags and the source passages rather than reading every page cold. The agent must always cite the passage behind every summary point, so verification is a glance rather than a search.</p>
+  <p><strong>Drafting from precedent.</strong> Firms already draft from precedents; an agent makes the first assembly pass, selecting the firm's own precedent, inserting matter details from the file, and marking every clause that deviates from standard for the lawyer's attention. The output is a draft for professional review, never a finished document.</p>
+  <p><strong>Matter administration.</strong> Time capture prompts, engagement letters, undertaking logs, key-date tracking, and billing narratives are all structured tasks an agent can prepare for approval. Administration is where firms often see the least glamorous but most immediate relief.</p>
+  <h2>Confidentiality is the deciding question</h2>
+  <p>For a law firm, the technology question is inseparable from the confidentiality question. Client material is privileged, and a firm cannot responsibly paste privileged material into a consumer AI service with unclear data handling.</p>
+  <p>An agentic platform answers this in three ways, and a firm should demand all three.</p>
+  <p>First, deployment choice. A platform such as Mirai360 can run inside the firm's own cloud account, so client documents never leave infrastructure the firm controls; alternatively the platform can be operated as a managed service under contractual data-protection terms, or built as a custom system for firms with specific requirements. The firm chooses the posture that matches the firm's risk tolerance and client commitments.</p>
+  <p>Second, access control and audit. Every agent action — every document read, every draft produced, every record updated — is logged with the matter, the time, and the acting user. Ethical walls the firm maintains for staff must apply to agents equally: an agent working matter A must have no access to matter B.</p>
+  <p>Third, guardrails on output. The platform enforces rules such as "no advice leaves the firm without lawyer approval" and "every factual claim in a summary must carry a source citation" as system constraints, not as staff training points.</p>
+  <h2>Accuracy, verification, and professional duty</h2>
+  <p>LLMs can produce confident text that is wrong, and legal practice has already seen public embarrassments from unverified AI output. An agentic platform reduces this risk structurally rather than by hoping the model behaves. The reduction comes from three practices: restricting the agent to the firm's own documents and approved sources instead of open recall; requiring citations that a reviewer can check in one click; and running evaluations — structured tests of the agent's output against known-correct answers on the firm's own material — before the agent touches live matters and continuously afterwards.</p>
+  <p>No platform removes the lawyer's duty to verify work that goes out under the firm's name. The platform's job is to make verification fast and to make unverified output impossible to send.</p>
+  <h2>What changes for the business of the firm</h2>
+  <p>For the partners who run the firm as a business, the change is operational leverage. Work that once scaled only with headcount — intake handling, first-pass review, precedent assembly, administration — now scales with software, while qualified staff concentrate on the judgement clients actually pay for. Fixed-fee work becomes easier to price and protect, because the routine cost inside each matter falls and becomes measurable. Response times to clients improve without adding staff to cover evenings.</p>
+  <p>The firms that gain most will not be the firms that adopt the most tools; the gain goes to firms that pick a small number of workflows, implement them with proper controls, measure the result, and expand from evidence.</p>
+  <div class="faq">
+    <h2>FAQ</h2>
+    <dl>
+      <dt>Is client data safe with an agentic AI platform?</dt>
+      <dd>Safety depends on the deployment, so make deployment the first question you ask any provider. Running the platform inside the firm's own cloud keeps privileged material within infrastructure the firm controls. Whatever the deployment, require full audit logs, matter-level access controls, and contractual terms confirming that client data is not used to train anyone else's models.</dd>
+      <dt>Will AI agents give legal advice to our clients?</dt>
+      <dd>Not in a properly configured system. Guardrails restrict agents to preparation work — intake summaries, document analysis, drafts for review — and block any advice from leaving the firm without a lawyer's approval. The agent prepares; the lawyer advises.</dd>
+      <dt>How do we know the agent's summaries are reliable?</dt>
+      <dd>Test before trusting. A credible platform includes evaluation tools that score the agent's output against known-correct answers on your own documents, so the firm holds evidence of accuracy rather than a vendor's assurance. In operation, every summary point should cite the source passage, making review a matter of checking rather than re-reading.</dd>
+      <dt>Do we need our own technology team to run this?</dt>
+      <dd>No. A firm can choose a managed deployment, where the platform provider operates the system, or commission a custom build; a firm with an existing Information Technology (IT) function can self-host instead. The firm's essential contribution is not technical: partners must define the workflows, the approval points, and the confidentiality rules the agents will enforce.</dd>
+    </dl>
+  </div>
+  </article>
+  <div class="cta-box">
+    <h3>Ready to put agents to work?</h3>
+    <p>Tell us how your business runs today. We will show you which path — self-hosted, managed, or custom-built — gets you to production fastest.</p>
+    <a class="btn" href="https://calendly.com/shivang-mirai360/30min" target="_blank" rel="noopener">Talk to us</a>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="wordmark" style="color:var(--fg-bright)">MIRAI<span class="accent">360</span></div>
+      <div class="wordmark-tag" style="color:var(--fg-muted); margin-top:6px">Future Intelligence Systems</div>
+    </div>
+    <div class="footer-meta">Mirai360 AI · <a href="/blog/">Blog</a> · mirai360ai.in</div>
+  </div>
+</footer>
+</body>
+</html>

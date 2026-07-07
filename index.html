@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mirai360 AI — Agentic AI Platform for Business</title>
+<meta name="description" content="Mirai360 AI is a platform company providing the complete stack to build, run, and govern AI agents — for a firm of any size, without an engineering team.">
+<link rel="canonical" href="https://mirai360ai.in/">
+<meta property="og:title" content="Mirai360 AI — Agentic AI Platform for Business">
+<meta property="og:description" content="The complete stack to build, run, and govern AI agents. Self-hosted, managed, or custom-built.">
+<meta property="og:url" content="https://mirai360ai.in/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Mirai360 AI","url":"https://mirai360ai.in","slogan":"Future Intelligence Systems"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MIRAI360 AI — Company Page v10
+   Theme C: cool slate light + navy nav, cobalt accent
+   ============================================================ */
+:root {
+  /* Surfaces — cool slate light */
+  --void:        #F2F5FA;
+  --surface-0:   #E9EEF6;
+  --surface-1:   #FFFFFF;
+  --surface-2:   #F7FAFD;
+  --surface-3:   #FFFFFF;
+
+  /* Borders */
+  --border-0:    #E1E8F2;
+  --border-1:    #D4DDEB;
+  --border-2:    #B9C6DA;
+
+  /* Foreground — dark ink on light */
+  --fg-bright:   #0E1726;
+  --fg-1:        #24304A;
+  --fg-2:        #3A4557;
+  --fg-muted:    #5F6C85;
+  --fg-faint:    #8A96AF;
+
+  /* Navy — dark nav bar */
+  --navy:        #0B1220;
+
+  /* Cobalt — primary accent */
+  --cobalt:      #3A7FD9;
+  --cobalt-dim:  #2562B2;
+  --cobalt-bright:#2461B8;
+  --cobalt-bg:   #3A7FD912;
+  --cobalt-border:#3A7FD936;
+
+  /* Secondary accents */
+  --steel:       #8090A8;
+  --platinum:    #B8C4D6;
+
+  /* Type */
+  /* Display face: Space Grotesk (readable at large sizes). Syne is reserved for the logo wordmark only. */
+  --font-display: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+  --font-sans:    'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  /* shadcn-style radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --content-max: 1120px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--fg-2);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   TEXTURE LAYERS — grain + dot grid, fixed behind everything
+   ============================================================ */
+.texture-grain {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+}
+.texture-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, rgba(14,23,38,0.05) 1px, transparent 0);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  backdrop-filter: blur(14px);
+  background: rgba(11, 18, 32, 0.96);
+}
+nav .wordmark { color: #FFFFFF; }
+nav .wordmark-tag { color: #8A94B2; }
+.nav-inner {
+  max-width: var(--content-max); margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 28px;
+}
+.nav-logo { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
+.wordmark {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 20px; letter-spacing: 0.08em;
+  color: var(--fg-bright); line-height: 1;
+}
+.wordmark .accent { color: var(--cobalt); }
+.wordmark-tag {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.nav-links { display: flex; gap: 6px; align-items: center; }
+.nav-links a {
+  color: #C9D2E4; text-decoration: none;
+  font-size: 13.5px; font-weight: 500;
+  padding: 7px 13px; border-radius: var(--radius-sm);
+  transition: color .18s var(--ease-out), background .18s var(--ease-out);
+}
+.nav-links a:hover { color: #FFFFFF; background: rgba(255,255,255,0.08); }
+.nav-links a.nav-cta {
+  background: var(--cobalt); color: #FFFFFF; font-weight: 600;
+  margin-left: 8px;
+}
+.nav-links a.nav-cta:hover { background: var(--cobalt-dim); color: #FFFFFF; }
+@media (max-width: 760px) { .nav-links a:not(.nav-cta) { display: none; } }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 120px 24px 150px;
+  overflow: hidden; z-index: 1;
+}
+
+/* Agentic flow animation — inputs → agent hub → completed outcomes */
+.hero-agents {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: -1;
+}
+.hero-agents svg { width: 100%; height: 100%; }
+.agent-lane { stroke: #3A7FD9; stroke-width: 1; fill: none; opacity: 0.14; }
+
+/* Glow orbs */
+.orb { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: -2; }
+.orb-1 { width: 520px; height: 520px; background: rgba(58,127,217,0.13); top: -140px; left: -120px; animation: drift 22s ease-in-out infinite alternate; }
+.orb-2 { width: 420px; height: 420px; background: rgba(37,98,178,0.10); bottom: -100px; right: -80px; animation: drift 26s ease-in-out infinite alternate-reverse; }
+@keyframes drift { from { transform: translate(0,0); } to { transform: translate(70px, 50px); } }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--cobalt-bright);
+  border: 1px solid var(--cobalt-border);
+  background: var(--cobalt-bg);
+  border-radius: var(--radius-pill);
+  padding: 7px 16px; margin-bottom: 30px;
+}
+.hero-badge .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cobalt);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(58,127,217,0.5); } 50% { opacity: 0.6; box-shadow: 0 0 0 6px rgba(58,127,217,0); } }
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5.6vw, 4.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--fg-bright);
+  max-width: 900px;
+  margin-bottom: 26px;
+}
+.hero h1 .accent { color: var(--cobalt); }
+
+.hero-sub {
+  font-size: clamp(1.02rem, 1.6vw, 1.22rem);
+  font-weight: 300;
+  color: var(--fg-2);
+  max-width: 640px;
+  line-height: 1.65;
+  margin-bottom: 40px;
+}
+
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 600;
+  padding: 13px 26px; border-radius: var(--radius-sm);
+  text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  transition: transform .18s var(--ease-out), background .18s var(--ease-out), border-color .18s var(--ease-out);
+}
+.btn-primary { background: var(--cobalt); color: #fff; }
+.btn-primary:hover { background: var(--cobalt-bright); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--fg-1); border-color: var(--border-1); }
+.btn-ghost:hover { border-color: var(--border-2); background: var(--surface-1); transform: translateY(-1px); }
+
+.hero-scrollhint {
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--fg-faint);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.hero-scrollhint::after {
+  content: ""; width: 1px; height: 34px;
+  background: linear-gradient(to bottom, var(--cobalt), transparent);
+  animation: scrollline 2s ease-in-out infinite;
+}
+@keyframes scrollline { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+/* ============================================================
+   SECTIONS — shared
+   ============================================================ */
+section { position: relative; z-index: 1; padding: 110px 28px; }
+.section-inner { max-width: var(--content-max); margin: 0 auto; }
+.section-alt { background: var(--surface-0); border-top: 1px solid var(--border-0); border-bottom: 1px solid var(--border-0); }
+
+.overline {
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--cobalt-bright); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 12px;
+}
+.overline::before { content: ""; width: 26px; height: 1px; background: var(--cobalt); }
+
+h2 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  line-height: 1.12; letter-spacing: -0.01em;
+  color: var(--fg-bright); margin-bottom: 20px; max-width: 720px;
+}
+.section-lede { font-size: 1.08rem; font-weight: 300; color: var(--fg-2); max-width: 640px; line-height: 1.7; margin-bottom: 56px; }
+
+/* shadcn-style card — ONE card grammar for the whole page:
+   card-head (icon + title) → body copy → optional card-foot */
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  transition: border-color .22s var(--ease-out), transform .22s var(--ease-out), background .22s var(--ease-out);
+}
+.card:hover { border-color: var(--cobalt-border); transform: translateY(-3px); background: var(--surface-2); }
+.card h3 { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; color: var(--fg-bright); margin-bottom: 0; }
+.card p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; }
+.card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.card-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--cobalt-bg); border: 1px solid var(--cobalt-border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.card-icon svg { width: 16px; height: 16px; stroke: var(--cobalt-bright); }
+.card-foot {
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-0);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--cobalt-bright);
+}
+
+.badge {
+  display: inline-flex; align-items: center;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--fg-muted); border: 1px solid var(--border-1);
+  border-radius: var(--radius-pill); padding: 4px 11px;
+}
+.badge-cobalt { color: var(--cobalt-bright); border-color: var(--cobalt-border); background: var(--cobalt-bg); }
+
+/* Grids — one gap everywhere */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } .grid-2 { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   WHO WE ARE — structure diagram
+   ============================================================ */
+.structure { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+@media (max-width: 900px) { .structure { grid-template-columns: 1fr; } }
+
+.org-parent {
+  background: var(--surface-1); border: 1px solid var(--cobalt-border);
+  border-radius: var(--radius-md); padding: 24px;
+}
+.org-name { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--fg-bright); display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+.org-parent p, .org-child p { font-size: 0.94rem; color: var(--fg-muted); line-height: 1.6; margin: 0; }
+.org-connector {
+  height: 26px; width: 1px; background: var(--border-2);
+  margin-left: 44px;
+  position: relative;
+}
+.org-connector::after {
+  content: ""; position: absolute; bottom: 0; left: 0;
+  width: 220px; height: 1px; background: var(--border-2);
+}
+.org-children { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 620px) { .org-children { grid-template-columns: 1fr; } }
+.org-child {
+  background: transparent; border: 1px solid var(--border-1);
+  border-radius: var(--radius-md); padding: 22px;
+  display: flex; flex-direction: column;
+}
+.org-child .org-name { font-size: 1.05rem; }
+.org-runs { margin-top: auto; }
+
+/* ============================================================
+   PLATFORM STACK
+   ============================================================ */
+.stack-frame {
+  border: 1px solid var(--border-1); border-radius: var(--radius-lg);
+  background: var(--surface-0); padding: 26px; position: relative;
+}
+.stack-frame::before {
+  content: "MIRAI360 PLATFORM"; position: absolute; top: -9px; left: 26px;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.2em; color: var(--cobalt-bright);
+  background: var(--void); padding: 0 10px;
+}
+.stack-group + .stack-group { margin-top: 20px; }
+.stack-group-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; flex-wrap: wrap; }
+.stack-group-head p { font-size: 0.9rem; color: var(--fg-muted); margin: 0; }
+
+
+.pillar-source {
+  margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-0);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-faint);
+}
+
+/* ============================================================
+   INTEGRATIONS
+   ============================================================ */
+.int-steps { display: grid; grid-template-columns: 1fr auto 1fr auto 1.1fr; gap: 22px; align-items: stretch; }
+@media (max-width: 980px) { .int-steps { grid-template-columns: 1fr; } .flow-arrow { transform: rotate(90deg); margin: 0 auto; } }
+.int-step {
+  background: var(--surface-1); border: 1px solid var(--border-1);
+  border-radius: var(--radius-md); padding: 24px;
+}
+.step-label {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--cobalt-bright); margin-bottom: 14px;
+}
+.stack-group-head .step-label { margin-bottom: 0; }
+.int-step { padding: 20px 22px; }
+.int-step p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; margin: 0; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center;
+  border: 1px solid var(--border-1); background: var(--surface-2);
+  border-radius: var(--radius-pill); padding: 7px 14px;
+  font-size: 13px; font-weight: 500; color: var(--fg-1);
+}
+.flow-arrow { color: var(--cobalt); display: flex; align-items: center; justify-content: center; }
+.int-outcome h4 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; color: var(--fg-bright); margin-bottom: 4px; }
+.int-outcome p { font-size: 0.9rem; color: var(--fg-muted); }
+.int-outcome + .int-outcome { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-0); }
+
+/* ============================================================
+   THREE PATHS — centerpiece
+   ============================================================ */
+.paths-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .paths-grid { grid-template-columns: 1fr; } }
+.path-card {
+  background: var(--surface-1); border: 1px solid var(--border-1);
+  border-radius: var(--radius-md); padding: 20px 22px;
+  transition: border-color .25s var(--ease-out), transform .25s var(--ease-out);
+}
+.path-card:hover { border-color: var(--cobalt-border); transform: translateY(-3px); }
+.path-card .badge { margin-bottom: 12px; }
+.path-card h3 { font-family: var(--font-sans); font-weight: 600; font-size: 1rem; color: var(--fg-bright); margin-bottom: 8px; }
+.path-card p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; margin: 0; }
+.path-strip {
+  margin-top: 44px; text-align: center;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem); color: var(--fg-bright);
+}
+.path-strip .accent { color: var(--cobalt); }
+
+/* ============================================================
+   USE CASES
+   ============================================================ */
+.usecase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 900px) { .usecase-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .usecase-grid { grid-template-columns: 1fr; } }
+
+.versatility {
+  margin-top: 60px; border-top: 1px solid var(--border-0); padding-top: 48px;
+}
+.versatility-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+@media (max-width: 900px) { .versatility-row { grid-template-columns: 1fr; } }
+.vers-card {
+  border: 1px solid var(--border-1); border-radius: var(--radius-md);
+  padding: 20px 22px; background: transparent;
+}
+.vers-card .badge { margin-bottom: 14px; }
+.vers-card h4 { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; color: var(--fg-1); margin-bottom: 6px; }
+.vers-card p { font-size: 0.9rem; color: var(--fg-muted); }
+
+/* ============================================================
+   HOW WE OPERATE
+   ============================================================ */
+.pillar { text-align: left; }
+
+/* ============================================================
+   IMPACT
+   ============================================================ */
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  border-top: 1px solid var(--border-0); background: var(--surface-0);
+  padding: 56px 28px; position: relative; z-index: 1;
+}
+.footer-inner {
+  max-width: var(--content-max); margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.footer-inner svg { height: 40px; width: auto; }
+.footer-meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-faint); text-align: right; }
+
+
+/* ============================================================
+   SUCCESS STORIES
+   ============================================================ */
+.story-stat { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border-0); }
+.story-stat:first-of-type { border-top: none; }
+.story-stat .stat-value {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.35rem;
+  color: var(--cobalt-bright); white-space: nowrap; min-width: 96px;
+}
+.story-stat .stat-desc { font-size: 0.88rem; color: var(--fg-muted); line-height: 1.5; }
+.story-stat .stat-src { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-faint); margin-top: 3px; }
+.story-note { font-size: 0.82rem; color: var(--fg-faint); max-width: 720px; margin-top: 22px; }
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: .08s; }
+.reveal-d2 { transition-delay: .16s; }
+.reveal-d3 { transition-delay: .24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-ring, .orb, .hero-scrollhint::after { animation: none; }
+  .hero-agents .task-pulse { display: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="texture-grid"></div>
+<div class="texture-grain"></div>
+
+<!-- ============================ NAV ============================ -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#top" aria-label="Mirai360 AI">
+      <span class="wordmark">MIRAI<span class="accent">360</span></span>
+      <span class="wordmark-tag">Future Intelligence Systems</span>
+    </a>
+    <div class="nav-links">
+      <a href="#who">Who we are</a>
+      <a href="#platform">What we do</a>
+      <a href="#usecases">What agents do for you</a>
+      <a href="#stories">Success stories</a>
+      <a href="#paths">Getting started</a>
+      <a href="/blog/">Blog</a>
+      <a class="nav-cta" href="https://calendly.com/shivang-mirai360/30min" target="_blank" rel="noopener">Talk to us</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero" id="top">
+  <div class="hero-agents" aria-hidden="true">
+    <svg viewBox="0 0 1440 800" fill="none" preserveAspectRatio="xMidYMid slice">
+      <path id="lane1" class="agent-lane" d="M150,200 Q720,400 1290,200"/>
+      <path id="lane2" class="agent-lane" d="M150,330 Q720,400 1290,330"/>
+      <path id="lane3" class="agent-lane" d="M150,470 Q720,400 1290,470"/>
+      <path id="lane4" class="agent-lane" d="M150,600 Q720,400 1290,600"/>
+      <circle class="task-pulse" r="4" fill="#3A7FD9" opacity="0.7">
+        <animateMotion dur="6s" begin="0s" repeatCount="indefinite"><mpath href="#lane1"/></animateMotion>
+      </circle>
+      <circle class="task-pulse" r="4" fill="#3A7FD9" opacity="0.7">
+        <animateMotion dur="6s" begin="1.5s" repeatCount="indefinite"><mpath href="#lane2"/></animateMotion>
+      </circle>
+      <circle class="task-pulse" r="4" fill="#3A7FD9" opacity="0.7">
+        <animateMotion dur="6s" begin="3s" repeatCount="indefinite"><mpath href="#lane3"/></animateMotion>
+      </circle>
+      <circle class="task-pulse" r="4" fill="#3A7FD9" opacity="0.7">
+        <animateMotion dur="6s" begin="4.5s" repeatCount="indefinite"><mpath href="#lane4"/></animateMotion>
+      </circle>
+    </svg>
+  </div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+
+  <div class="hero-badge"><span class="dot"></span>Mirai360 AI · Agentic AI Platform</div>
+  <h1>Put AI agents to work<br>across <span class="accent">your business.</span></h1>
+  <p class="hero-sub">Mirai360 AI is a platform company. We provide the complete stack to build, run, and govern AI agents — for a firm of any size, without an engineering team.</p>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="#paths">Three paths to production</a>
+    <a class="btn btn-ghost" href="#platform">Explore the platform</a>
+  </div>
+  <div class="hero-scrollhint">Scroll</div>
+</header>
+
+<!-- ============================ WHO WE ARE ============================ -->
+<section id="who" class="section-alt">
+  <div class="section-inner">
+    <div class="structure">
+      <div class="reveal">
+        <div class="overline">Who we are</div>
+        <h2>One company. One platform. Every initiative runs on it.</h2>
+        <p class="section-lede" style="margin-bottom:0">Mirai360 AI builds the platform on which AI agents are created, deployed, and governed. Our initiatives prove the same platform in very different worlds — from a small business back office to national defence.</p>
+      </div>
+      <div class="reveal reveal-d1">
+        <div class="org-parent">
+          <div class="org-name">Mirai360 AI <span class="badge badge-cobalt">Parent company</span></div>
+          <p>The platform company. Mirai360 AI builds and owns the full stack for building, trusting, and running AI agents.</p>
+        </div>
+        <div class="org-connector"></div>
+        <div class="org-children">
+          <div class="org-child">
+            <div class="org-name">Vajra <span class="badge">Defence initiative</span></div>
+            <p>Vajra applies the platform to intelligence workflows for the defence sector — the most demanding environment we serve.</p>
+            <div class="card-foot org-runs">Runs on · Mirai360 platform</div>
+          </div>
+          <div class="org-child">
+            <div class="org-name">Jarvis <span class="badge">Service</span></div>
+            <p>Jarvis is our services arm. The team uses the platform to build and run custom AI solutions for client businesses.</p>
+            <div class="card-foot org-runs">Runs on · Mirai360 platform</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PLATFORM ============================ -->
+<section id="platform">
+  <div class="section-inner">
+    <div class="overline reveal">What we do</div>
+    <h2 class="reveal">The full stack for agentic AI, in one platform.</h2>
+    <p class="section-lede reveal reveal-d1">Everything needed to take an agent from an idea to daily production use, organized around three jobs: build it, trust it, run it.</p>
+
+    <div class="stack-frame reveal reveal-d2">
+      <div class="stack-group">
+        <div class="stack-group-head">
+          <span class="step-label">01 · Build</span>
+          <p>Create agents and the screens your team will use them through.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M12 12h.01M17 12h.01"/></svg></div><h3>LLM Gateway</h3></div>
+            <p>One connection to every major AI model — switch providers without rewriting your work.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div><h3>UI Kit</h3></div>
+            <p>Ready-made screens and components, so what you build looks finished from day one.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-group">
+        <div class="stack-group-head">
+          <span class="step-label">02 · Trust</span>
+          <p>Prove each agent is accurate and safe before it goes live.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-5"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Evals</h3></div>
+            <p>Test agents against real examples before launch — quality is measured, not assumed.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Guardrails</h3></div>
+            <p>Set what an agent may say, access, and do — enforced on every run.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-group">
+        <div class="stack-group-head">
+          <span class="step-label">03 · Run</span>
+          <p>Operate agents day to day with full visibility and control.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3 3 0 000 6h5a3 3 0 010 6H6"/></svg></div><h3>Cost &amp; Pricing</h3></div>
+            <p>See what every agent and request costs, with budgets you control.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-9M21 16v-3"/></svg></div><h3>Analytics</h3></div>
+            <p>Track what agents do, how often they succeed, and where they need attention.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ INTEGRATIONS ============================ -->
+<section class="section-alt">
+  <div class="section-inner">
+    <div class="overline reveal">Integrations</div>
+    <h2 class="reveal">The platform connects to the tools your business already runs on.</h2>
+    <p class="section-lede reveal reveal-d1">No rip-and-replace. The platform plugs into your existing communication tools and business systems, then turns them into one live picture of the business.</p>
+
+    <div class="int-steps reveal reveal-d2">
+      <div class="int-step">
+        <div class="step-label">01 · Connect your tools</div>
+        <div class="chip-row" style="margin-bottom:14px">
+          <span class="chip">Email</span>
+          <span class="chip">Messages &amp; WhatsApp</span>
+          <span class="chip">Slack</span>
+          <span class="chip">Meeting notes</span>
+          <span class="chip">ERP</span>
+          <span class="chip">CMS</span>
+          <span class="chip">Accounting</span>
+        </div>
+        <p>One-time connections to the systems you already use. Nothing is replaced.</p>
+      </div>
+      <div class="flow-arrow">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+      <div class="int-step">
+        <div class="step-label">02 · Agents work inside them</div>
+        <p>Agents read what happens in these systems and act on it — drafting quotes, chasing follow-ups, updating stock and books — without anyone re-entering data.</p>
+      </div>
+      <div class="flow-arrow">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+      <div class="int-step">
+        <div class="step-label">03 · You get the full picture</div>
+        <div class="int-outcome">
+          <h4>For the business owner</h4>
+          <p>A complete snapshot of the business in one place — sales, cash, stock, and conversations.</p>
+        </div>
+        <div class="int-outcome">
+          <h4>For the operations team</h4>
+          <p>Insight into each aspect of the business, inside the tools the team already works in.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ USE CASES ============================ -->
+<section id="usecases">
+  <div class="section-inner">
+    <div class="overline reveal">What agents do for you</div>
+    <h2 class="reveal">Built for the work a business owner actually does.</h2>
+    <p class="section-lede reveal reveal-d1">Each use case is an agent working inside your existing tools — starting with the daily operations of a small or mid-sized business.</p>
+
+    <div class="usecase-grid">
+      <div class="card reveal">
+        <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-7-7 18-2.5-7.5z"/></svg></div><h3>Marketing</h3></div>
+        <p>Agents draft campaigns, keep your channels active, and report what is working — on brand, every time.</p>
+      </div>
+      <div class="card reveal reveal-d1">
+        <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></div><h3>Quotes</h3></div>
+        <p>Turn an enquiry into an accurate, priced quote in minutes, using your own catalogue and pricing rules.</p>
+      </div>
+      <div class="card reveal reveal-d2">
+        <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-9-9"/><path d="M21 3l-9 9"/><path d="M15 3h6v6"/></svg></div><h3>Follow-ups</h3></div>
+        <p>No lead or invoice goes quiet. Agents chase replies, payments, and approvals at the right moment.</p>
+      </div>
+      <div class="card reveal reveal-d1">
+        <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L12 3 4 7v10l8 4 8-4zM12 12L4 8M12 12l8-4M12 12v9"/></svg></div><h3>Inventory management</h3></div>
+        <p>Know what is in stock, what is running low, and what to reorder — reconciled across your systems.</p>
+      </div>
+      <div class="card reveal reveal-d2">
+        <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h7M7 17h10"/></svg></div><h3>Business accounting</h3></div>
+        <p>Invoices, expenses, and reconciliation handled continuously, so the books are always current.</p>
+      </div>
+      <div class="card reveal reveal-d3" style="border-style:dashed; background:transparent;">
+        <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div><h3>Your workflow</h3></div>
+        <p>Any repeatable process in your business can become an agent on the platform. Tell us what eats your week.</p>
+      </div>
+    </div>
+
+    <div class="versatility reveal">
+      <div class="overline">One platform, any domain</div>
+      <p style="max-width:640px; color:var(--fg-muted); font-size:0.95rem;">The same stack behind these SME workflows also runs in far more demanding settings — proof that the platform holds up wherever it is applied.</p>
+      <div class="versatility-row">
+        <div class="vers-card">
+          <div class="badge badge-cobalt">Defence</div>
+          <h4>Vajra</h4>
+          <p>Our defence AI platform, applying the stack to intelligence workflows for the defence sector.</p>
+        </div>
+        <div class="vers-card">
+          <div class="badge badge-cobalt">Legal</div>
+          <h4>Legal AI</h4>
+          <p>Document review, drafting, and matter workflows built on the same platform primitives.</p>
+        </div>
+        <div class="vers-card">
+          <div class="badge badge-cobalt">Insurance</div>
+          <h4>Insurance</h4>
+          <p>Intake, claims triage, and policy workflows automated with the platform&#39;s guardrails and audit trail.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SUCCESS STORIES ============================ -->
+<section id="stories" class="section-alt">
+  <div class="section-inner">
+    <div class="overline reveal">Success stories</div>
+    <h2 class="reveal">The savings we target, grounded in published results.</h2>
+    <p class="section-lede reveal reveal-d1">We build for privacy-sensitive industries first. The figures below come from independent studies and public insurer disclosures — they set the bar we aim for when the platform is deployed in these domains.</p>
+
+    <div class="grid-2">
+      <div class="card reveal reveal-d1">
+        <span class="badge badge-cobalt" style="margin-bottom:12px">Legal</span>
+        <h3 style="margin-bottom:14px">Document review, drafting, and intake for law firms</h3>
+        <div class="story-stat">
+          <div class="stat-value">14&ndash;37%</div>
+          <div class="stat-desc">faster completion of realistic legal tasks with AI assistance, in a randomized controlled trial with 127 law students.
+            <span class="stat-src">Univ. of Minnesota &amp; Michigan study, 2025</span></div>
+        </div>
+        <div class="story-stat">
+          <div class="stat-value">~4 hrs</div>
+          <div class="stat-desc">per professional per week expected to be freed by AI within a year, per a survey of 2,200+ professionals.
+            <span class="stat-src">Thomson Reuters, Future of Professionals, 2024</span></div>
+        </div>
+        <div class="card-foot">Runs on &middot; Mirai360 platform &middot; Guardrails + audit trail</div>
+      </div>
+
+      <div class="card reveal reveal-d2">
+        <span class="badge badge-cobalt" style="margin-bottom:12px">Insurance</span>
+        <h3 style="margin-bottom:14px">Intake, claims triage, and underwriting support</h3>
+        <div class="story-stat">
+          <div class="stat-value">~50%</div>
+          <div class="stat-desc">reduction in underwriter review time per life-insurance case from generative AI report summarisation, after 1,000 test cases.
+            <span class="stat-src">Aviva disclosure, 2025</span></div>
+        </div>
+        <div class="story-stat">
+          <div class="stat-value">135 days</div>
+          <div class="stat-desc">of working time (65,000 minutes) saved on underwriting information-gathering since a January 2025 rollout.
+            <span class="stat-src">Allianz UK disclosure, 2025</span></div>
+        </div>
+        <div class="card-foot">Runs on &middot; Mirai360 platform &middot; Guardrails + audit trail</div>
+      </div>
+    </div>
+
+    <p class="story-note reveal">These figures are industry results reported by the named organizations, not Mirai360 client outcomes. They define the targets we engineer toward; your baseline and results will depend on your workflows.</p>
+  </div>
+</section>
+
+<!-- ============================ THREE PATHS ============================ -->
+<section id="paths">
+  <div class="section-inner">
+    <div class="overline reveal">Getting started</div>
+    <h2 class="reveal">Three paths to agents in production.</h2>
+    <p class="section-lede reveal reveal-d1">Every business starts from a different place. Pick the path that fits yours — all three run on the same core platform, so you can move between them as you grow.</p>
+
+    <div class="paths-grid">
+      <div class="path-card reveal reveal-d1">
+        <span class="badge badge-cobalt">Self-hosted</span>
+        <h3>Run it yourself</h3>
+        <p>Deploy the core platform on your own cloud instance. Your data stays in your environment, under your control.</p>
+      </div>
+      <div class="path-card reveal reveal-d2">
+        <span class="badge badge-cobalt">Managed</span>
+        <h3>We run it for you</h3>
+        <p>We host and manage the platform on your behalf. Start in days, with no infrastructure to set up or maintain.</p>
+      </div>
+      <div class="path-card reveal reveal-d3">
+        <span class="badge badge-cobalt">Custom-built</span>
+        <h3>We build it with you</h3>
+        <p>Our services team uses the platform to design and build a custom solution around your specific workflows.</p>
+      </div>
+    </div>
+
+    <div class="path-strip reveal">Easy to start. <span class="accent">Cost-effective to scale.</span></div>
+  </div>
+</section>
+
+<!-- ============================ HOW WE OPERATE ============================ -->
+<section>
+  <div class="section-inner">
+    <div class="overline reveal">How we operate</div>
+    <h2 class="reveal">Scale with confidence.</h2>
+    <p class="section-lede reveal reveal-d1">Adopting AI should not put your data, your budget, or your obligations at risk. Each commitment below is backed by a specific part of the platform, not a policy promise.</p>
+
+    <div class="grid-3">
+      <div class="card pillar reveal reveal-d1">
+        <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 118 0v3"/></svg></div><h3>Privacy</h3></div>
+        <p>Your data works for your business and nobody else. When you want full custody, run the platform in your own cloud.</p>
+        <div class="card-foot">Backed by · Self-hosted deployment</div>
+      </div>
+      <div class="card pillar reveal reveal-d2">
+        <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3 3 0 000 6h5a3 3 0 010 6H6"/></svg></div><h3>Cost</h3></div>
+        <p>Every request is metered and every budget is enforceable. You always know what AI is costing you and why.</p>
+        <div class="card-foot">Backed by · LLM Gateway + Cost controls</div>
+      </div>
+      <div class="card pillar reveal reveal-d3">
+        <div class="card-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-5"/></svg></div><h3>Compliance</h3></div>
+        <p>Every agent action is bounded and reviewable, so you can answer for what your AI did and why.</p>
+        <div class="card-foot">Backed by · Guardrails + Audit trail</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT / CTA ============================ -->
+<section id="contact" style="text-align:center;">
+  <div class="section-inner">
+    <h2 class="reveal" style="margin-left:auto; margin-right:auto;">Ready to put agents to work?</h2>
+    <p class="section-lede reveal reveal-d1" style="margin-left:auto; margin-right:auto;">Tell us how your business runs today. We will show you which path — self-hosted, managed, or custom-built — gets you to production fastest.</p>
+    <div class="hero-ctas reveal reveal-d2">
+      <a class="btn btn-primary" href="https://calendly.com/shivang-mirai360/30min" target="_blank" rel="noopener">Talk to us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="wordmark" style="font-size:26px">MIRAI<span class="accent">360</span></div>
+      <div class="wordmark-tag" style="font-size:10px; margin-top:6px">Future Intelligence Systems</div>
+    </div>
+    <div class="footer-meta">
+      Mirai360 AI · Future Intelligence Systems<br>
+      <a href="/blog/" style="color:inherit">Blog</a> · mirai360ai.in
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
